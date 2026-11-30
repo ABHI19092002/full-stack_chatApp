@@ -18,7 +18,8 @@ FROM node:18-alpine
 WORKDIR /app
 
 # Create a non-root user
-RUN addgroup -S appgroup && adduser -S appuser -G appgroup
+RUN addgroup -S -g 10001 appgroup && \
+    adduser -S -u 10001 -G appgroup appuser
 
 # Copy dependencies from builder
 COPY --from=builder /app/node_modules ./node_modules
@@ -31,11 +32,11 @@ ENV NODE_ENV=production
 EXPOSE 5001
 
 # Switch to non-root user
-USER appuser
+USER 10001
 
 # Start the server
 CMD ["npm", "start"]
 
 # Health check
 HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
-  CMD curl -f http://localhost:5001/health || exit 1
+  CMD ["curl", "-f", "http://localhost:5001/health"]
