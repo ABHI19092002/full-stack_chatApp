@@ -13,3 +13,6 @@ jobs:
       needs: code-check
       uses: ./.github/workflows/cred-check.yml
     
+  docker-scan:
+      needs: [code-check, cred-check]
+      uses: ./.github/workflows/docker-scanning.yml
