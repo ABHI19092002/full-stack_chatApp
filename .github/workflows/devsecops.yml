@@ -8,3 +8,7 @@ on:
 jobs:
   code-check:
       uses: ./.github/workflows/code-check.yml
+
+  cred-check:
+      uses: ./.github/workflows/cred-check.yml
+    
