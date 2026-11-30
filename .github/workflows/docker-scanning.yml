@@ -1,0 +1,19 @@
+name: Docker file syntax check and file scanning
+
+on:
+  workflow_run:
+
+jobs:
+  hadolint-check:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        folders: ['frontend','backend']
+    steps:
+      - name: Checkout the code
+        uses: actions/checkout@v3
+
+      - name: Dockerfile Linting via Hadolint
+        uses: hadolint/hadolint-action@v3.5.0
+        with: 
+          dockerfile: ./${{ matrix.folders }}/Dockerfile
