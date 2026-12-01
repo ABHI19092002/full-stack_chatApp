@@ -1,0 +1,32 @@
+name: Scanning dependencies of the project
+
+on:
+    workflow_call:
+
+jobs:
+    dependency-scan:
+        strategy:
+            matrix:
+                folders: ['frontend','backend']
+        runs-on: ubuntu-latest
+        steps:
+        - name: Checkout the code
+          uses: actions/checkout@v3
+        
+        - name: Setup node
+          uses: actions/setup-node@v3
+          with:
+            node-version: '20'
+
+        - name: Run npm audit and save report
+          working-directory: ./${{ matrix.folders }}
+          run: npm audit --audit-level=high --json > npm-audit-${{ matrix.folders }}.json
+
+        - name: Upload Dependency Scan Report
+          if: always()
+          uses: actions/upload-artifact@v4
+          with:
+           name: dependency-audit-${{ matrix.folders }}
+           path: ./${{ matrix.folders }}/npm-audit-${{ matrix.folders }}.json
+           retention-days: 7
+            

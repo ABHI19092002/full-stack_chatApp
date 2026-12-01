@@ -12,7 +12,11 @@ jobs:
   cred-check:
       needs: code-check
       uses: ./.github/workflows/cred-check.yml
+
+  dependency-check:
+      needs: [code-check, cred-check]
+      uses: ./.github/workflows/dependency-scan.yml
     
   docker-scan:
-      needs: [code-check, cred-check]
+      needs: [code-check, cred-check, dependency-check]
       uses: ./.github/workflows/docker-scanning.yml
