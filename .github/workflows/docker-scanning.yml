@@ -17,3 +17,14 @@ jobs:
         uses: hadolint/hadolint-action@v3.5.0
         with: 
           dockerfile: ./${{ matrix.folders }}/Dockerfile
+
+      - name: Build docker Image
+        run: docker build -t ${{secrets.DOCKER_USERNAME}}/abhi-chat-app-${{ matrix.folders }}:latest ./${{ matrix.folders }}
+
+      - name: Scanning Docker Files with trivy
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: 'image'
+          image-ref: 'abhi-chat-app-${{ matrix.folders }}:latest'
+          severity: 'HIGH,CRITICAL'
+          exit-code: '1'
