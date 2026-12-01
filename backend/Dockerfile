@@ -14,6 +14,9 @@ COPY . .
 # Stage 2: Production
 FROM node:24-alpine
 
+# Patch OS-level Alpine vulnerabilities (libcrypto3, libssl3, etc.)
+RUN apk update && apk upgrade --no-cache
+
 WORKDIR /app
 
 # Create non-root user

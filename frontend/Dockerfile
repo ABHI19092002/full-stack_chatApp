@@ -9,6 +9,9 @@ RUN npm run build
 # Production stage
 FROM nginx:alpine
 
+# Patch OS-level Alpine vulnerabilities (libxml2, libcrypto3, libssl3)
+RUN apk update && apk upgrade --no-cache
+
 # Create necessary directories and set permissions
 RUN mkdir -p /var/cache/nginx /var/run /var/log/nginx && \
     chown -R nginx:nginx /var/cache/nginx /var/run /var/log/nginx
