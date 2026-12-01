@@ -1,42 +1,42 @@
 # Stage 1: Build
-FROM node:18-alpine AS builder
+FROM node:24-alpine AS builder
 
-# Set working directory
 WORKDIR /app
 
-# Install dependencies
+# Install production dependencies
 COPY package.json package-lock.json ./
-RUN npm ci --only=production
+
+RUN npm ci --omit=dev
 
 # Copy source code
 COPY . .
 
 # Stage 2: Production
-FROM node:18-alpine
+FROM node:24-alpine
 
-# Set working directory
 WORKDIR /app
 
-# Create a non-root user
+# Create non-root user
 RUN addgroup -S -g 10001 appgroup && \
     adduser -S -u 10001 -G appgroup appuser
 
-# Copy dependencies from builder
-COPY --from=builder /app/node_modules ./node_modules
-COPY --from=builder /app ./
+# Copy application
+COPY --from=builder --chown=10001:10001 /app/node_modules ./node_modules
 
-# Set environment variables
+COPY --from=builder --chown=10001:10001 /app/src ./src
+
+COPY --from=builder --chown=10001:10001 /app/package.json ./package.json
+
+# Environment variables
 ENV NODE_ENV=production
 
-# Expose port
 EXPOSE 5001
 
-# Switch to non-root user
 USER 10001
-
-# Start the server
-CMD ["npm", "start"]
 
 # Health check
 HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
-  CMD ["curl", "-f", "http://localhost:5001/health"]
+  CMD node -e "require('http').get('http://127.0.0.1:5001/health', r => process.exit(r.statusCode === 200 ? 0 : 1)).on('error', () => process.exit(1))"
+
+# Start application
+CMD ["node", "src/index.js"]
