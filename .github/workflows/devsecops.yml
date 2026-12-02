@@ -20,3 +20,7 @@ jobs:
   docker-scan:
       needs: [code-check, cred-check, dependency-check]
       uses: ./.github/workflows/docker-scanning.yml
+
+  sonar-qube:
+        needs: [code-check, cred-check, dependency-check, docker-scan]
+        uses: ./.github/workflows/sonar-qube.yml
