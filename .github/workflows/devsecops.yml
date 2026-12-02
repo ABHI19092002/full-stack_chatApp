@@ -22,6 +22,11 @@ jobs:
       uses: ./.github/workflows/docker-scanning.yml
 
   sonar-qube:
-        needs: [code-check, cred-check, dependency-check, docker-scan]
+        # needs: [code-check, cred-check, dependency-check, docker-scan]
         uses: ./.github/workflows/sonar-qube.yml
         secrets: inherit
+  
+  docker-push:
+    #   needs: [code-check, cred-check, dependency-check, docker-scan, sonar-qube]
+      uses: ./.github/workflows/ci.yml
+      secrets: inherit

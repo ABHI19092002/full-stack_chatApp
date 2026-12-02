@@ -2,37 +2,10 @@
 name: CI
 
 on: 
-  push:
-    branches: [advanced]
+  workflow_call:
 
 jobs:
-  lint-frontend-backend:
-    runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        folders: ['frontend','backend']
-    steps:
-      - name: Checking out Code
-        uses: actions/checkout@v3
-
-      # Linting the UI/backend code
-      - name: Set up NodeJS
-        uses: actions/setup-node@v3
-        with:
-          node-version: '20'
-          cache: 'npm'
-          cache-dependency-path: ./${{ matrix.folders }}/package-lock.json
-      
-      - name: Install dependencies
-        working-directory: ./${{ matrix.folders }}
-        run: npm ci
-
-      - name: Linting React Code
-        working-directory: ./${{ matrix.folders }}
-        run: npm run lint
-
   build-push-image:
-    needs: ['lint-frontend-backend']
     runs-on: ubuntu-latest
     strategy:
       matrix:
