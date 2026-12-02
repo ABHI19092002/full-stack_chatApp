@@ -17,10 +17,13 @@ FROM node:24-alpine
 # Patch OS-level Alpine vulnerabilities (libcrypto3, libssl3, etc.)
 RUN apk update && apk upgrade --no-cache
 
-# 2. Patch bundled npm's vulnerable global 'tar' package
-RUN npm install -g npm@latest && \
-    npm install --prefix /usr/local/lib/node_modules/npm tar@^8.0.2 --no-save
-
+# 2. Remove unused npm/npx/corepack CLIs from runtime image (eliminates bundled tar CVEs)
+RUN rm -rf /usr/local/lib/node_modules/npm \
+           /usr/local/lib/node_modules/corepack \
+           /usr/local/bin/npm \
+           /usr/local/bin/npx \
+           /usr/local/bin/corepack
+           
 WORKDIR /app
 
 # Create non-root user
