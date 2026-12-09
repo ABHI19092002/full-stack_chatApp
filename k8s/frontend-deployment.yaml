@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
       - name: frontend
-        image: abhidocker9755/abhi-chat-app-frontend:latest
+        image: abhidocker9755/abhi-chat-app-frontend:6ca75e7e9ab15d64a771167fe8bdb8fa9422d95f
         imagePullPolicy: Always
         ports:
         - containerPort: 80
