@@ -28,6 +28,6 @@ jobs:
         secrets: inherit
   
   docker-push:
-      needs: [code-check, cred-check, dependency-check, docker-scan,sonar-qube]
+      needs: [code-check, cred-check, dependency-check, docker-scan, sonar-qube]
       uses: ./.github/workflows/ci.yml
       secrets: inherit
