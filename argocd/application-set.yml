@@ -20,7 +20,7 @@ spec:
         targetRevision: main
         path: '{{path}}'
       destination:
-        server: 'https://kubernetes.default.svc'
+        server: https://172.31.33.81:33893 
         namespace: chat-app
       syncPolicy:
         automated:
